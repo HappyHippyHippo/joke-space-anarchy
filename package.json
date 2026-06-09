@@ -1,0 +1,9 @@
+{
+  "name": "spinning-zebra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A web game where a zebra spins very fast and absorbs everything in its way.",
+  "scripts": {
+    "start": "npx --yes serve -l 8765 ."
+  }
+}

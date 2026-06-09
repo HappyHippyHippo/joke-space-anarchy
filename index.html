@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Anarchy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game" width="1024" height="640"></canvas>
+
+    <div id="hud">
+      <div class="hud-row">
+        <div class="hud-block">
+          <div class="hud-label">Stage</div>
+          <div id="stage-name">—</div>
+        </div>
+        <div class="hud-block">
+          <div class="hud-label">Absorbed</div>
+          <div><span id="absorbed">0</span> / <span id="target">0</span></div>
+        </div>
+        <div class="hud-block">
+          <div class="hud-label">Score</div>
+          <div id="score">0</div>
+        </div>
+        <div class="hud-block" id="combo-block">
+          <div class="hud-label">Combo</div>
+          <div id="combo">×1</div>
+          <div id="combo-timer-bar"><div id="combo-timer"></div></div>
+        </div>
+      </div>
+      <div class="hud-row">
+        <div class="hud-label">Spin energy</div>
+        <div id="energy-bar">
+          <div id="energy-fill"></div>
+          <div id="energy-threshold" title="Spin requires at least 25% energy to start"></div>
+        </div>
+        <div id="energy-status">READY</div>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay visible">
+      <div class="overlay-card">
+        <h1>Space Anarchy 1.0.0</h1>
+        <p class="tagline">Space Anarchy - Missing 002</p>
+        <div class="controls">
+          <div><kbd>SPACE</kbd> &nbsp;spin (hold) — required for any movement</div>
+          <div><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> &nbsp;steer while spinning</div>
+        </div>
+        <p class="hint">You can only steer while spinning — and the longer you spin, the faster you go. Absorb objects on contact, and chain them within 1.5s for combo multipliers up to ×8.</p>
+        <button id="start-button">Start</button>
+      </div>
+    </div>
+
+    <div id="stage-clear" class="overlay">
+      <div class="overlay-card">
+        <h2 id="stage-clear-title">Stage clear!</h2>
+        <p id="stage-clear-text">Onward to the next horizon.</p>
+        <button id="next-button">Next stage</button>
+      </div>
+    </div>
+
+    <div id="game-won" class="overlay">
+      <div class="overlay-card">
+        <h2>You absorbed the universe.</h2>
+        <p>Final score: <span id="final-score">0</span></p>
+        <button id="restart-button">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
